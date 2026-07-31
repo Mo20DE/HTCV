@@ -1,0 +1,61 @@
+"""Build example labels, train a model, and classify the supplied walking test."""
+
+import csv
+from pathlib import Path
+
+from cat_behavior_estimation_pipeline import extract_features, load_json, predict, train
+
+
+PROJECT_DIR = Path(__file__).resolve().parent
+OUTPUT_DIR = PROJECT_DIR / "outputs"
+LABELS_FILE = OUTPUT_DIR / "example_labels.csv"
+MODEL_FILE = OUTPUT_DIR / "example_model.pkl"
+
+TRAINING_CLIPS = {
+    PROJECT_DIR / "train_data" / "walking_train.json": "Walking",
+    PROJECT_DIR / "train_data" / "sitting_train.json": "Sitting",
+    PROJECT_DIR / "train_data" / "resting_train.json": "Resting",
+}
+
+
+def create_example_labels():
+    """Create a labeled feature CSV from the three pre-separated training clips."""
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    rows_written = 0
+
+    with open(LABELS_FILE, "w", newline="") as file:
+        writer = csv.writer(file)
+        header_written = False
+
+        for json_path, behavior in TRAINING_CLIPS.items():
+            x, y, _confidence, frame_count = load_json(json_path)
+            features, feature_names = extract_features(x, y)
+
+            if not header_written:
+                writer.writerow(["source", "frame", *feature_names, "label"])
+                header_written = True
+
+            for frame_index in range(frame_count):
+                writer.writerow([json_path.name, frame_index, *features[frame_index], behavior])
+                rows_written += 1
+
+    print(f"Created {LABELS_FILE} with {rows_written} labeled frames")
+
+
+def main():
+    create_example_labels()
+    train(labels_file=LABELS_FILE, model_file=MODEL_FILE)
+
+    predictions, probabilities = predict(
+        PROJECT_DIR / "test_data" / "walking_test.json",
+        model_file=MODEL_FILE,
+        output_dir=OUTPUT_DIR,
+        show_plot=False,
+    )
+
+    print("First five predictions:", predictions[:5].tolist())
+    print("Probability matrix shape:", probabilities.shape)
+
+
+if __name__ == "__main__":
+    main()
