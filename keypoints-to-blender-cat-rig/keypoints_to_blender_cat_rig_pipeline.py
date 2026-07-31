@@ -37,62 +37,62 @@ POINT_RADIUS = 0.05
 ROT_Z_DEGREES = -90.0
 KEYPOINT_GROUP_SCALE = None
 FIT_MARGIN = 0.95
-ANCHOR_KEYPOINT = "kp_spine_mid"
+ANCHOR_KEYPOINT = "kp_back_middle"
 
 # From the known working mapped cat reference file.
 ARMATURE_REFERENCE_Y = -2.0463171005249023
 MODEL_ROT_Z_DEGREES = 180.0
 
 
-# The JSON stores only bodypart arrays, no names. This order was matched
-# against the existing mapped cat Blender file over multiple frames.
+# Official DeepLabCut SuperAnimal-Quadruped 39-keypoint output order. The
+# JSON stores arrays without names, so these names must stay index-aligned.
 BODY_PART_NAMES = [
-    "face_00",
-    "face_01",
     "nose",
-    "head_base",
-    "face_04",
-    "face_05",
-    "face_06",
-    "face_07",
-    "face_08",
-    "face_09",
-    "face_10",
-    "face_11",
-    "face_12",
-    "face_13",
-    "face_14",
-    "body_15",
-    "body_16",
-    "body_17",
-    "body_18",
-    "body_19",
-    "rump",
-    "spine_mid",
-    "withers",
-    "torso_low",
-    "foreleg_far_upper",
-    "foreleg_far_mid",
-    "foreleg_far_paw",
-    "foreleg_near_upper",
-    "foreleg_near_mid",
-    "foreleg_near_paw",
-    "hindleg_far_paw",
-    "hindleg_far_upper",
-    "hindleg_near_upper",
-    "hindleg_far_mid",
-    "hindleg_near_mid",
-    "hindleg_near_paw",
-    "belly",
-    "chest",
-    "chest_alt",
+    "upper_jaw",
+    "lower_jaw",
+    "mouth_end_right",
+    "mouth_end_left",
+    "right_eye",
+    "right_earbase",
+    "right_earend",
+    "right_antler_base",
+    "right_antler_end",
+    "left_eye",
+    "left_earbase",
+    "left_earend",
+    "left_antler_base",
+    "left_antler_end",
+    "neck_base",
+    "neck_end",
+    "throat_base",
+    "throat_end",
+    "back_base",
+    "back_end",
+    "back_middle",
+    "tail_base",
+    "tail_end",
+    "front_left_thai",
+    "front_left_knee",
+    "front_left_paw",
+    "front_right_thigh",
+    "front_right_knee",
+    "front_right_paw",
+    "back_left_paw",
+    "back_left_thigh",
+    "back_right_thai",
+    "back_left_knee",
+    "back_right_knee",
+    "back_right_paw",
+    "belly_bottom",
+    "body_middle_right",
+    "body_middle_left",
 ]
 
 HIDDEN_BODY_PART_NAMES = {
-    # These indices are consistently far from the cat silhouette in this JSON.
-    "face_09",
-    "face_14",
-    "torso_low",
+    # These detections are consistently displaced in the supplied cat clip.
+    "right_antler_end",
+    "left_antler_end",
+    "tail_end",
 }
 
 FIT_BODY_PART_NAMES = [
@@ -105,7 +105,8 @@ MAPPING_SPECS = [
     {
         "constraint": "DLC_Cat_front_left_paw",
         "bone": "Helper_foot_f.L",
-        "keypoint": "kp_foreleg_near_paw",
+        # Camera/model orientation is mirrored, so DLC right drives rig left.
+        "keypoint": "kp_front_right_paw",
         "target": "DLC_Target_front_left_paw",
         "influence": 1.0,
         "motion_scale": 0.38,
@@ -119,7 +120,7 @@ MAPPING_SPECS = [
     {
         "constraint": "DLC_Cat_front_right_paw",
         "bone": "Helper_foot_f.R",
-        "keypoint": "kp_foreleg_far_paw",
+        "keypoint": "kp_front_left_paw",
         "target": "DLC_Target_front_right_paw",
         "influence": 1.0,
         "motion_scale": 0.38,
@@ -133,7 +134,7 @@ MAPPING_SPECS = [
     {
         "constraint": "DLC_Cat_back_left_paw",
         "bone": "Helper_claw_b.L",
-        "keypoint": "kp_hindleg_near_paw",
+        "keypoint": "kp_back_right_paw",
         "target": "DLC_Target_back_left_paw",
         "influence": 1.0,
         "motion_scale": 0.45,
@@ -147,7 +148,7 @@ MAPPING_SPECS = [
     {
         "constraint": "DLC_Cat_back_right_paw",
         "bone": "Helper_claw_b.R",
-        "keypoint": "kp_hindleg_far_paw",
+        "keypoint": "kp_back_left_paw",
         "target": "DLC_Target_back_right_paw",
         "influence": 1.0,
         "motion_scale": 0.30,

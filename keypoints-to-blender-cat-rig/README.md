@@ -40,7 +40,7 @@ Mapped constraints: 4 / 4
 Timeline: 1 - 172
 ```
 
-Three consistently displaced detections (`face_09`, `face_14`, and `torso_low`) are excluded, leaving 36 animated keypoint objects.
+Three consistently displaced detections (`right_antler_end`, `left_antler_end`, and `tail_end`) are excluded, leaving 36 animated keypoint objects. The names and indices follow the official SuperAnimal-Quadruped 39-keypoint output order.
 
 ## Pipeline steps
 
@@ -53,7 +53,7 @@ Three consistently displaced detections (`face_09`, `face_14`, and `torso_low`) 
 7. Create four animated leg targets and connect them to the helper bones.
 8. Save the mapped Blender file when `--save` is supplied.
 
-The four constraints map `foreleg_near_paw` to `Helper_foot_f.L`, `foreleg_far_paw` to `Helper_foot_f.R`, `hindleg_near_paw` to `Helper_claw_b.L`, and `hindleg_far_paw` to `Helper_claw_b.R`.
+Because the camera view and Blender model are mirrored, the four constraints map `front_right_paw` to `Helper_foot_f.L`, `front_left_paw` to `Helper_foot_f.R`, `back_right_paw` to `Helper_claw_b.L`, and `back_left_paw` to `Helper_claw_b.R`.
 
 ## Use a different keypoint file
 

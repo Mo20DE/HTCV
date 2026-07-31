@@ -1,6 +1,7 @@
-"""Build example labels, train a model, and classify the supplied walking test."""
+"""Build example labels, train a model, and classify all supplied test clips."""
 
 import csv
+from collections import Counter
 from pathlib import Path
 
 from cat_behavior_estimation_pipeline import extract_features, load_json, predict, train
@@ -15,6 +16,12 @@ TRAINING_CLIPS = {
     PROJECT_DIR / "train_data" / "walking_train.json": "Walking",
     PROJECT_DIR / "train_data" / "sitting_train.json": "Sitting",
     PROJECT_DIR / "train_data" / "resting_train.json": "Resting",
+}
+
+TEST_CLIPS = {
+    PROJECT_DIR / "test_data" / "walking_test.json": "Walking",
+    PROJECT_DIR / "test_data" / "sitting_test.json": "Sitting",
+    PROJECT_DIR / "test_data" / "resting_test.json": "Resting",
 }
 
 
@@ -46,15 +53,21 @@ def main():
     create_example_labels()
     train(labels_file=LABELS_FILE, model_file=MODEL_FILE)
 
-    predictions, probabilities = predict(
-        PROJECT_DIR / "test_data" / "walking_test.json",
-        model_file=MODEL_FILE,
-        output_dir=OUTPUT_DIR,
-        show_plot=False,
-    )
-
-    print("First five predictions:", predictions[:5].tolist())
-    print("Probability matrix shape:", probabilities.shape)
+    print("\nIndependent test clips:")
+    for json_path, expected_behavior in TEST_CLIPS.items():
+        predictions, probabilities = predict(
+            json_path,
+            model_file=MODEL_FILE,
+            output_dir=OUTPUT_DIR,
+            show_plot=False,
+        )
+        correct = sum(prediction == expected_behavior for prediction in predictions)
+        print(
+            f"  {json_path.name}: expected={expected_behavior}, "
+            f"correct={correct}/{len(predictions)}, "
+            f"predictions={dict(Counter(predictions))}, "
+            f"probability_shape={probabilities.shape}"
+        )
 
 
 if __name__ == "__main__":

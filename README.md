@@ -29,7 +29,7 @@ conda activate cat-behavior
 python example.py
 ```
 
-A Python 3.10 environment with `python -m pip install -r requirements.txt` can be used instead of Conda. The example creates a labeled feature CSV, trains a model, predicts the supplied walking test clip, and writes all generated files to `behavior estimation/outputs/`.
+A Python 3.10 environment with `python -m pip install -r requirements.txt` can be used instead of Conda. The example creates a labeled feature CSV, trains a model, predicts all three supplied test clips, and writes all generated files to `behavior estimation/outputs/`. The current result is 512/749 correct test frames (68.4%): walking and resting are recognized, while the independent sitting clip is misclassified as walking.
 
 ## Phase 2: Blender rig mapping
 
@@ -46,6 +46,6 @@ Replace the Blender executable path on Linux or Windows. The command processes 1
 
 ## Scope
 
-The supplied data is intended for reproducibility and demonstration. Behavior accuracy does not establish generalization to new cats or recording conditions, and the Blender phase performs planar 2D-to-rig mapping rather than true 3D reconstruction. See the phase-specific READMEs for labeling, custom inputs, options, and limitations.
+The supplied data is intended for reproducibility and demonstration. Only one training recording is available per behavior, so source-grouped cross-validation cannot be estimated and the failed sitting test demonstrates limited viewpoint/posture generalization. The Blender phase performs planar 2D-to-rig mapping rather than true 3D reconstruction. See the phase-specific READMEs for labeling, custom inputs, options, and limitations.
 
 <sub>AI assistance: Generative AI supported implementation and documentation; submitted code and results were reviewed and tested.</sub>
